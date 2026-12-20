@@ -1,34 +1,38 @@
-from maze import MazeGenerator
+"""Hexadecimal output writer for A-Maze-ing."""
+
+from __future__ import annotations
+
+from maze import Cell, MazeGenerator
 from pathfinder import find_path
-from typing import Dict
 
 
-def cell_to_hex(cell: Dict[str, bool]) -> str:
-    """Convert a cell's walls to a hex digit."""
+def cell_to_hex(cell: Cell) -> str:
+    """Convert a cell's closed walls to one hexadecimal digit."""
     value = 0
-    if cell['N']:
-        value += 1   # bit 0
-    if cell['E']:
-        value += 2   # bit 1
-    if cell['S']:
-        value += 4   # bit 2
-    if cell['W']:
-        value += 8   # bit 3
+    if cell["N"]:
+        value += 1
+    if cell["E"]:
+        value += 2
+    if cell["S"]:
+        value += 4
+    if cell["W"]:
+        value += 8
     return hex(value)[2:].upper()
 
 
 def write_output(maze: MazeGenerator, filepath: str) -> None:
-    """Write maze to output file in hex format."""
+    """Write the maze grid, endpoints, and shortest path to a file."""
     path = find_path(maze)
 
-    with open(filepath, 'w') as f:
+    with open(filepath, "w", encoding="utf-8") as file:
         for y in range(maze.height):
-            row = ''
-            for x in range(maze.width):
-                row += cell_to_hex(maze.grid[y][x])
-            f.write(row + '\n')
+            row = "".join(
+                cell_to_hex(maze.grid[y][x])
+                for x in range(maze.width)
+            )
+            file.write(row + "\n")
 
-        f.write('\n')
-        f.write(f"{maze.entry[0]},{maze.entry[1]}\n")
-        f.write(f"{maze.exit[0]},{maze.exit[1]}\n")
-        f.write(''.join(path) + '\n')
+        file.write("\n")
+        file.write(f"{maze.entry[0]},{maze.entry[1]}\n")
+        file.write(f"{maze.exit[0]},{maze.exit[1]}\n")
+        file.write("".join(path) + "\n")

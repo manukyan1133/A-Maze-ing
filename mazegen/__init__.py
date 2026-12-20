@@ -1,3 +1,5 @@
-from maze import MazeGenerator
+"""Public package interface for mazegen."""
 
-__all__ = ['MazeGenerator']
+from .maze import MazeGenerator
+
+__all__ = ["MazeGenerator"]
